@@ -23,7 +23,8 @@ class ProductProduct(models.Model):
         string="Shopinvader Product Template Links",
         compute="_compute_shopinvader_product_links",
         help="A dictionary where key is tuple of (LinkPosition,link type id) and "
-        "value is a set of variant ids linked to the product. Only "
+        "value is a list of variant ids linked to the product, ordered as the "
+        "product links (see their sequence). Only "
         "active links are returned if target variants are also into"
         "the same search engine index.",
         store=False,
@@ -34,18 +35,21 @@ class ProductProduct(models.Model):
     def _compute_shopinvader_product_links(self):
         """Compute the shopinvader product links.
 
-        The result is a dictionary where key is tuple of (LinkPosition,link type id) and
-        value is a set of variant ids linked to the product. Only active links
+        The result is a dictionary where key is tuple of (LinkPosition,link type id)
+        and value is a list of variant ids linked to the product, ordered as the
+        product links (see their sequence). Only active links
         are returned if target variants are also into the same search engine index.
         """
         for record in self:
-            links = self.product_template_link_ids
-            res = defaultdict(set)
+            links = record.product_tmpl_id.product_template_link_ids
+            res = defaultdict(list)
             for link in links:
-                position, target = self._get_target(link)
+                position, target = record._get_target(link)
                 if not target:
                     continue
-                res[(position, link.type_id.id)].add(target.id)
+                product_ids = res[(position, link.type_id.id)]
+                if target.id not in product_ids:
+                    product_ids.append(target.id)
             record.shopinvader_product_links = res
 
     def _get_target(self, link) -> tuple[LinkPosition, "ProductProduct"]:

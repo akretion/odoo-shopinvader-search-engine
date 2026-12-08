@@ -73,6 +73,7 @@ class TestProductLinkBase(TestProductBindingBase):
                     "product_template_multi_link."
                     "product_template_link_type_cross_selling"
                 ).id,
+                "sequence": 20,
             }
         )
         self.link_one_way_3_2 = self.env["product.template.link"].create(

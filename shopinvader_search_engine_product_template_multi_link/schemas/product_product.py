@@ -31,11 +31,11 @@ class ProductProduct(schemas.ProductProduct, extends=True):
             position, link_type_id = key
             link_type = odoo_rec.env["product.template.link.type"].browse(link_type_id)
             if position == LinkPosition.LEFT or link_type.is_symmetric:
-                products = odoo_rec.env["product.product"].browse(list(product_ids))
+                # keep the order of the product links (sequence)
+                products = odoo_rec.env["product.product"].browse(product_ids)
                 code = self._normalize_product_link_code(link_type.code)
                 res[code].extend(
-                    ProductLink.from_product_product(product)
-                    for product in products.sorted("id")
+                    ProductLink.from_product_product(product) for product in products
                 )
         return res
 
