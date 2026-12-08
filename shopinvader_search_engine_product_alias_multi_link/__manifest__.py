@@ -10,7 +10,7 @@
     "category": "Shopinvader",
     "depends": [
         "product_alias_multi_link",
-        "shopinvader_product_alias",
+        "product_alias",
     ],
     "website": "https://github.com/shopinvader/odoo-shopinvader-search-engine",
     "data": [],
