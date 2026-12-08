@@ -12,7 +12,7 @@
         "product_alias_multi_link",
         "shopinvader_product_alias",
     ],
-    "website": "https://github.com/shopinvader/odoo-shopinvader",
+    "website": "https://github.com/shopinvader/odoo-shopinvader-search-engine",
     "data": [],
     "maintainers": ["paradoxxxzero"],
     "demo": [],
