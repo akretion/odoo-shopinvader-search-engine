@@ -5,8 +5,8 @@
 from odoo import models
 
 
-class ShopinvaderVariant(models.Model):
-    _inherit = "shopinvader.variant"
+class ProductProduct(models.Model):
+    _inherit = "product.product"
 
     def _get_price(
         self, qty=1.0, pricelist=None, fposition=None, company=None, date=None
@@ -19,13 +19,12 @@ class ShopinvaderVariant(models.Model):
             date=date,
         )
         # Apply company
-        product = self.record_id
-        product = product.with_company(company) if company else product
+        product = self.with_company(company) if company else self
         company = company or self.env.company
         # Always filter taxes by the company
         taxes = product.taxes_id.filtered(lambda tax: tax.company_id == company)
         # Apply fiscal position
-        taxes = fposition.map_tax(taxes, product) if fposition else taxes
+        taxes = fposition.map_tax(taxes) if fposition else taxes
         # Compute tax amounts
         prices = taxes.compute_all(
             res["value"],
@@ -41,8 +40,7 @@ class ShopinvaderVariant(models.Model):
                 "original_value_taxed": prices["total_included"],
             }
         )
-        # Handle pricelists.discount_policy == "without_discount"
-        if pricelist and pricelist.discount_policy == "without_discount":
+        if pricelist:
             # Compute tax amounts
             prices = taxes.compute_all(
                 res["original_value"],

@@ -5,10 +5,10 @@
 {
     "name": "Shopinvader Search Engine Product Price Tax",
     "summary": "Exposes product prices with and without taxes",
-    "version": "14.0.1.2.0",
+    "version": "18.0.1.0.0",
     "category": "e-commerce",
     "website": "https://github.com/shopinvader/odoo-shopinvader-search-engine",
     "author": "Camptocamp SA",
     "license": "AGPL-3",
-    "depends": ["shopinvader"],
+    "depends": ["shopinvader_search_engine_product_price"],
 }
