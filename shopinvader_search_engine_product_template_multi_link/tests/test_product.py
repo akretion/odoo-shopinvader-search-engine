@@ -6,10 +6,6 @@ from .common import TestProductLinkBase
 
 
 class TestProductLinkCase(TestProductLinkBase):
-    def _assert_links(self, binding, expected):
-        binding.with_context(index=self.se_product_index).recompute_json()
-        self.assertEqual(binding.data["links"], expected)
-
     def test_links(self):
         # the result is the same for each product and it matches the main variant only
         main1 = self.template_1.product_variant_ids.filtered(lambda x: x.main)

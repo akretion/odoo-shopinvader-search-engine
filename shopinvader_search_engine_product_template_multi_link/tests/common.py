@@ -13,6 +13,14 @@ from odoo.addons.shopinvader_search_engine.tests.common import (
 class TestProductLinkBase(TestProductBindingBase):
     def setup_records(self, backend=None):
         rv = super().setup_records(backend=backend)
+        self.env = self.env(
+            context=dict(
+                self.env.context,
+                # compatibility flag when you run tests on a db
+                # where `product_variant_multi_link` is installed.
+                _product_variant_link_bypass_check=True,
+            )
+        )
         self.template_1 = self.env.ref(
             "shopinvader_product.product_template_armchair_mid_century"
         )
@@ -82,3 +90,7 @@ class TestProductLinkBase(TestProductBindingBase):
                 "type_id": self.link_type_asym.id,
             }
         )
+
+    def _assert_links(self, binding, expected):
+        binding.with_context(index=self.se_product_index).recompute_json()
+        self.assertEqual(binding.data["links"], expected)

@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader Product Variant Link",
     "summary": "Integrate product_variant_multi_link with Shopinvader",
-    "version": "14.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "e-commerce",
     "website": "https://github.com/shopinvader/odoo-shopinvader-search-engine",
     "author": "Camptocamp",
@@ -12,7 +12,7 @@
     "installable": True,
     "auto_install": True,
     "depends": [
-        "shopinvader_product_template_multi_link",
+        "shopinvader_search_engine_product_template_multi_link",
         "product_variant_multi_link",
     ],
 }

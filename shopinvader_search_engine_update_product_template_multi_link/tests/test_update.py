@@ -9,6 +9,14 @@ from odoo.addons.shopinvader_search_engine_update.tests.common import (
 
 class TestUpdate(TestProductBindingUpdateBase):
     def setup_records(self, backend=None):
+        self.env = self.env(
+            context=dict(
+                self.env.context,
+                # compatibility flag when you run tests on a db
+                # where `product_variant_multi_link` is installed.
+                _product_variant_link_bypass_check=True,
+            )
+        )
         rv = super().setup_records(backend=backend)
         self.product_template = self.product.product_tmpl_id
         self.product_template_2 = self.env["product.template"].create({"name": "P2"})
