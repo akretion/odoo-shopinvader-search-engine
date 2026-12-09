@@ -4,11 +4,12 @@
 
 {
     "name": "Shopinvader Product Alias Multi Link",
-    "version": "14.0.1.0.0",
+    "version": "18.0.1.0.0",
     "author": "Akretion, Odoo Community Association (OCA)",
     "summary": "",
     "category": "Shopinvader",
     "depends": [
+        "shopinvader_search_engine_product_variant_multi_link",  # For inheritance order
         "product_alias_multi_link",
         "product_alias",
     ],
