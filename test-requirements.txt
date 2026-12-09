@@ -1,2 +1,12 @@
 odoo-test-helper
 vcrpy-unittest
+
+odoo-addon-shopinvader_search_engine_product_template_multi_link @ git+https://github.com/shopinvader/odoo-shopinvader-search-engine@refs/pull/24/head#subdirectory=shopinvader_search_engine_product_template_multi_link
+
+odoo-addon-shopinvader_search_engine_product_variant_multi_link @ git+https://github.com/shopinvader/odoo-shopinvader-search-engine@refs/pull/24/head#subdirectory=shopinvader_search_engine_product_variant_multi_link
+
+odoo-addon-shopinvader_search_engine_update @ git+https://github.com/shopinvader/odoo-shopinvader-search-engine@refs/pull/24/head#subdirectory=shopinvader_search_engine_update
+
+odoo-addon-shopinvader_search_engine_update_product_template_multi_link @ git+https://github.com/shopinvader/odoo-shopinvader-search-engine@refs/pull/24/head#subdirectory=shopinvader_search_engine_update_product_template_multi_link
+
+odoo-addon-shopinvader_search_engine_update_product_variant_multi_link @ git+https://github.com/shopinvader/odoo-shopinvader-search-engine@refs/pull/24/head#subdirectory=shopinvader_search_engine_update_product_variant_multi_link
