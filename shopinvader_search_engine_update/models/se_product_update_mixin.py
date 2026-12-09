@@ -13,25 +13,33 @@ class SEProductUpdateMixin(models.AbstractModel):
     def create(self, vals_list):
         res = super().create(vals_list)
         res.get_products().shopinvader_mark_to_update()
+        res.get_product_variants().shopinvader_mark_to_update()
         return res
 
     def write(self, vals):
         needs_update = self.needs_product_update(vals)
         if needs_update:
             products = self.get_products()
+            variants = self.get_product_variants()
         res = super().write(vals)
         if needs_update:
             (products | self.get_products()).shopinvader_mark_to_update()
+            (variants | self.get_product_variants()).shopinvader_mark_to_update()
         return res
 
     def unlink(self):
         products = self.get_products()
+        variants = self.get_product_variants()
         res = super().unlink()
         products.shopinvader_mark_to_update()
+        variants.shopinvader_mark_to_update()
         return res
 
     def get_products(self):
         raise NotImplementedError
+
+    def get_product_variants(self):
+        return self.env["product.product"].browse()
 
     def needs_product_update(self, vals):
         return True
